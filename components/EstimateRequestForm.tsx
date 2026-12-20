@@ -5,6 +5,7 @@ import Button from "@/components/Button";
 import CtaTextLink from "@/components/CtaTextLink";
 import { EMAIL, PHONE, PHONE_HREF } from "@/lib/constants";
 import { buildEstimateMailto } from "@/lib/leads/mailto";
+import { isAltairConnected, sendEstimateToAltair } from "@/lib/leads/altair";
 import {
   EQUIPMENT_AGE_OPTIONS,
   PREFERRED_CONTACT_OPTIONS,
@@ -63,6 +64,35 @@ function Field({ id, label, error, required, hint, children }: FieldProps) {
   );
 }
 
+function SentState({ onReset }: { onReset: () => void }) {
+  return (
+    <div className="rounded-xl border border-stone-200 bg-stone-50 p-6 sm:p-8" role="status">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-stone-900 text-white" aria-hidden>
+        <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 className="mt-5 text-xl font-bold tracking-tight text-stone-900">We have your request</h3>
+      <p className="mt-3 leading-relaxed text-stone-600">
+        Thanks. Your details came straight to us, and we will reach out the way you asked. Need help right away? Call{" "}
+        <a href={PHONE_HREF} className="font-medium text-stone-900 underline underline-offset-4">
+          {PHONE}
+        </a>
+        .
+      </p>
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex w-full items-center justify-center rounded-lg border-2 border-stone-300 px-8 py-4 text-base font-semibold text-stone-800 transition-colors hover:border-stone-400 hover:bg-stone-100 sm:w-auto"
+        >
+          Send another request
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function SuccessState({ onReset }: { onReset: () => void }) {
   return (
     <div className="rounded-xl border border-stone-200 bg-stone-50 p-6 sm:p-8">
@@ -110,8 +140,10 @@ export default function EstimateRequestForm() {
   const formId = useId();
   const [values, setValues] = useState<EstimateLead>(EMPTY_ESTIMATE_LEAD);
   const [errors, setErrors] = useState<EstimateLeadFieldErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState<false | "sent" | "email">(false);
   const [submitting, setSubmitting] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
+  const [trap, setTrap] = useState("");
 
   function updateField<K extends keyof EstimateLead>(key: K, value: EstimateLead[K]) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -124,7 +156,7 @@ export default function EstimateRequestForm() {
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validateEstimateLead(values);
     if (hasValidationErrors(nextErrors)) {
@@ -138,7 +170,22 @@ export default function EstimateRequestForm() {
 
     setSubmitting(true);
     setErrors({});
-    setSubmitted(true);
+    setSendError(null);
+
+    // Straight into Altair when it is connected; the email draft otherwise.
+    const result = await sendEstimateToAltair(values, trap);
+    if (result.kind === "sent") {
+      setSubmitting(false);
+      setSubmitted("sent");
+      return;
+    }
+    if (result.kind === "invalid") {
+      setSubmitting(false);
+      setSendError(result.message);
+      return;
+    }
+
+    setSubmitted("email");
     setSubmitting(false);
 
     const mailto = buildEstimateMailto(values);
@@ -150,10 +197,14 @@ export default function EstimateRequestForm() {
   function handleReset() {
     setValues(EMPTY_ESTIMATE_LEAD);
     setErrors({});
+    setSendError(null);
     setSubmitted(false);
   }
 
-  if (submitted) {
+  if (submitted === "sent") {
+    return <SentState onReset={handleReset} />;
+  }
+  if (submitted === "email") {
     return <SuccessState onReset={handleReset} />;
   }
 
@@ -363,17 +414,32 @@ export default function EstimateRequestForm() {
         </p>
       </div>
 
+      {/* People never see or fill this; simple spam scripts do. */}
+      <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+        <label>
+          Leave this empty
+          <input name="company_website" tabIndex={-1} autoComplete="off" value={trap} onChange={(event) => setTrap(event.target.value)} />
+        </label>
+      </div>
+
+      {sendError ? (
+        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert">
+          {sendError}
+        </p>
+      ) : null}
+
       <div>
         <button
           type="submit"
           disabled={submitting}
           className="inline-flex w-full items-center justify-center rounded-lg bg-stone-900 px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-stone-800 disabled:opacity-60 sm:w-auto"
         >
-          {submitting ? "Preparing your request…" : "Send estimate request"}
+          {submitting ? "Sending…" : "Send estimate request"}
         </button>
         <p className="mt-3 text-sm text-stone-500">
-          Submits via your email app to {EMAIL} until online delivery is connected. No
-          obligation to book work.
+          {isAltairConnected()
+            ? "Goes straight to us. No obligation to book work."
+            : `Submits via your email app to ${EMAIL}. No obligation to book work.`}
         </p>
       </div>
     </form>

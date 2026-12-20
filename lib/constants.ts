@@ -6,6 +6,15 @@ export const PHONE = "(385) 251-4990";
 export const PHONE_HREF = "tel:+3852514990";
 export const EMAIL = "altairhvac@gmail.com";
 
+/**
+ * Altair Operating System's Website Form: estimate requests go straight into
+ * the Altair account as leads. The key comes from Altair: Settings >
+ * Integrations > Website form (it is public by design: it can only create a
+ * lead). Empty = not connected yet, and the form falls back to an email draft.
+ */
+export const ALTAIR_ORIGIN = "https://www.altair-op.com";
+export const ALTAIR_FORM_KEY = "";
+
 /** The Google Business Profile (Maps listing) for Altair Climate Control. */
 export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=4258199809633814900";
 
