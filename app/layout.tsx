@@ -6,6 +6,7 @@ import MobileStickyCallBar from "@/components/MobileStickyCallBar";
 import {
   COMPANY_NAME,
   EMAIL,
+  GOOGLE_PROFILE_URL,
   PHONE,
   SERVICE_AREA,
   SITE_URL,
@@ -68,6 +69,8 @@ const localBusinessJsonLd = {
     "Ogden, Utah",
   ],
   url: SITE_URL,
+  hasMap: GOOGLE_PROFILE_URL,
+  sameAs: [GOOGLE_PROFILE_URL],
 };
 
 export default function RootLayout({

@@ -1,6 +1,8 @@
 export type ServiceCity = {
   name: string;
   description: string;
+  /** The city's own page, when it has one. */
+  href?: string;
 };
 
 export const davisCountyCities: ServiceCity[] = [
@@ -11,6 +13,7 @@ export const davisCountyCities: ServiceCity[] = [
   },
   {
     name: "Layton",
+    href: "/service-areas/layton",
     description:
       "AC, furnace, and heat pump service across Layton. Call with your address if you are unsure we cover your area.",
   },

@@ -5,6 +5,9 @@ export const PHONE = "(385) 251-4990";
 export const PHONE_HREF = "tel:+3852514990";
 export const EMAIL = "altairhvac@gmail.com";
 
+/** The Google Business Profile (Maps listing) for Altair Climate Control. */
+export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=4258199809633814900";
+
 export const PRIMARY_CITIES = [
   "Roy",
   "Layton",

@@ -9,6 +9,7 @@ const publicPaths = [
   "/contact",
   "/instant-estimate",
   "/service-areas",
+  "/service-areas/layton",
   "/our-software",
 ] as const;
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ServiceCity } from "@/lib/content/cities";
 
 type CityCardsGridProps = {
@@ -16,6 +17,14 @@ export default function CityCardsGrid({ cities }: CityCardsGridProps) {
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             {city.description}
           </p>
+          {city.href ? (
+            <Link
+              href={city.href}
+              className="mt-3 inline-block text-sm font-medium text-slate-900 underline-offset-4 hover:underline"
+            >
+              HVAC service in {city.name} →
+            </Link>
+          ) : null}
         </article>
       ))}
     </div>
