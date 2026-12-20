@@ -3,6 +3,7 @@ import {
   BUSINESS_HOURS,
   COMPANY_NAME,
   EMAIL,
+  GOOGLE_PROFILE_URL,
   LICENSING_STATEMENT,
   PHONE,
   PHONE_HREF,
@@ -86,6 +87,19 @@ export default function Footer() {
                   {BUSINESS_HOURS.time}
                   <br />
                   <span className="text-stone-500">Sunday — closed</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-stone-200">On Google</dt>
+                <dd className="mt-1">
+                  <a
+                    href={GOOGLE_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Find us on Google Maps
+                  </a>
                 </dd>
               </div>
             </dl>

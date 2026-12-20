@@ -13,77 +13,13 @@ export type GalleryProject = {
   afterImage: GalleryImage;
 };
 
-/** Swap placeholder image paths for real project photos in /public/images/projects/. */
-const PLACEHOLDER_BEFORE = "/images/projects/placeholders/before.svg";
-const PLACEHOLDER_AFTER = "/images/projects/placeholders/after.svg";
-
-/** Documented jobs — add entries here as completed work is photographed. */
-export const galleryProjects: GalleryProject[] = [
-  {
-    id: "furnace-replacement-layton",
-    title: "Furnace replacement in an older split home",
-    city: "Layton",
-    category: "Furnace replacement",
-    summary:
-      "Replaced an aging furnace with a properly sized unit. Combustion, airflow, and thermostat operation were tested before completion.",
-    beforeImage: {
-      src: PLACEHOLDER_BEFORE,
-      alt: "Before photo of existing furnace equipment — to be added",
-    },
-    afterImage: {
-      src: PLACEHOLDER_AFTER,
-      alt: "After photo of new furnace installation — to be added",
-    },
-  },
-  {
-    id: "ac-replacement-clearfield",
-    title: "Central AC replacement ahead of summer",
-    city: "Clearfield",
-    category: "AC replacement",
-    summary:
-      "Matched outdoor and indoor equipment to existing ductwork. Refrigerant circuit pressure-tested and cooling verified at supply registers.",
-    beforeImage: {
-      src: PLACEHOLDER_BEFORE,
-      alt: "Before photo of failed outdoor condenser — to be added",
-    },
-    afterImage: {
-      src: PLACEHOLDER_AFTER,
-      alt: "After photo of new AC installation — to be added",
-    },
-  },
-  {
-    id: "iaq-filtration-bountiful",
-    title: "Filtration and indoor air quality upgrade",
-    city: "Bountiful",
-    category: "Indoor air quality",
-    summary:
-      "Upgraded to a higher-efficiency media filter cabinet compatible with the existing furnace. Filter change intervals and maintenance explained on site.",
-    beforeImage: {
-      src: PLACEHOLDER_BEFORE,
-      alt: "Before photo of standard filtration setup — to be added",
-    },
-    afterImage: {
-      src: PLACEHOLDER_AFTER,
-      alt: "After photo of upgraded filtration cabinet — to be added",
-    },
-  },
-  {
-    id: "heat-pump-upgrade-kaysville",
-    title: "Heat pump system upgrade",
-    city: "Kaysville",
-    category: "Heat pump installation",
-    summary:
-      "Evaluated existing ductwork and electrical before installing matched heat pump equipment sized for the home's heating and cooling load.",
-    beforeImage: {
-      src: PLACEHOLDER_BEFORE,
-      alt: "Before photo of previous HVAC equipment — to be added",
-    },
-    afterImage: {
-      src: PLACEHOLDER_AFTER,
-      alt: "After photo of new heat pump installation — to be added",
-    },
-  },
-];
+/**
+ * Documented jobs: add an entry here only for a real completed job, with its
+ * own before and after photos in /public/images/projects/. Empty until the
+ * first jobs are photographed; the home page says so instead of showing
+ * examples.
+ */
+export const galleryProjects: GalleryProject[] = [];
 
 export const FEATURED_GALLERY_COUNT = 3;
 
