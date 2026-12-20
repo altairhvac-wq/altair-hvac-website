@@ -33,7 +33,7 @@ const SERVICE_MAP: Record<string, string> = {
   "hvac-installation": "replace",
   maintenance: "maintenance",
   "indoor-air-quality": "other",
-  "not-sure": "other",
+  "not-sure": "not_sure",
 };
 
 export function isAltairConnected(): boolean {
