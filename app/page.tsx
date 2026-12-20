@@ -9,18 +9,13 @@ import ServicesSection from "@/components/ServicesSection";
 import WhatToExpectSection from "@/components/WhatToExpectSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import { SERVICE_AREA } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Heating & Cooling | Free Estimates",
-  description:
-    `HVAC repair, installation, and maintenance for homeowners in ${SERVICE_AREA}. Call for a free estimate — no obligation.`,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    url: "/",
-  },
-};
+  description: `HVAC repair, installation, and maintenance for homeowners in ${SERVICE_AREA}. Call for a free estimate — no obligation.`,
+  path: "/",
+});
 
 export default function Home() {
   return (

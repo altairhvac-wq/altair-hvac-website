@@ -3,11 +3,14 @@ export type Service = {
   description: string;
   whyItMatters: string;
   signs: string[];
+  /** Detailed service page, when one exists. */
+  href?: string;
 };
 
 export const services: Service[] = [
   {
     title: "AC Repair",
+    href: "/services/ac-repair",
     description:
       "We find what is wrong with your air conditioner, explain the fix, and get cool air back in your home.",
     whyItMatters:
@@ -21,6 +24,7 @@ export const services: Service[] = [
   },
   {
     title: "Furnace Repair",
+    href: "/services/furnace-repair",
     description:
       "We troubleshoot gas and electric furnaces and repair the issue so your home heats safely again.",
     whyItMatters:
@@ -47,6 +51,7 @@ export const services: Service[] = [
   },
   {
     title: "Maintenance",
+    href: "/services/furnace-ac-tune-up",
     description:
       "Seasonal checkups keep your equipment running smoothly and catch small issues before they become emergency calls.",
     whyItMatters:

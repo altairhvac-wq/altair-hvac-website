@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Service } from "@/lib/content/services";
 
 type ServiceCardsGridProps = {
@@ -36,6 +37,14 @@ export default function ServiceCardsGrid({ services }: ServiceCardsGridProps) {
                 <li key={sign}>{sign}</li>
               ))}
             </ul>
+            {service.href ? (
+              <Link
+                href={service.href}
+                className="mt-5 inline-block text-sm font-semibold text-stone-700 underline-offset-4 hover:text-stone-900 hover:underline"
+              >
+                More about {service.title.toLowerCase().replace("ac ", "AC ")} →
+              </Link>
+            ) : null}
           </div>
         </article>
       ))}

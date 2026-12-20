@@ -1,23 +1,20 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactCTA from "@/components/ContactCTA";
 import CtaTextLink from "@/components/CtaTextLink";
 import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
 import { COMPANY_NAME } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 const SOFTWARE_URL = "https://www.altair-op.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "The Software Our Owner Built",
   description:
     "The owner of Altair Climate Control also built Altair Operating System, field service software for HVAC, plumbing and electrical shops.",
-  alternates: {
-    canonical: "/our-software",
-  },
-  openGraph: {
-    url: "/our-software",
-  },
-};
+  path: "/our-software",
+});
 
 const dailyUses = [
   {
@@ -54,6 +51,7 @@ export default function OurSoftwarePage() {
         title="The Software That Runs Our Shop"
         description="Our owner built field service software called Altair Operating System. Here is why, and what it does."
       />
+      <Breadcrumbs trail={[{ name: "Our Software", path: "/our-software" }]} />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

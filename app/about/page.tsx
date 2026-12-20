@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactCTA from "@/components/ContactCTA";
 import CtaTextLink from "@/components/CtaTextLink";
 import FeatureGrid from "@/components/FeatureGrid";
@@ -10,20 +11,16 @@ import {
   COMPANY_NAME,
   LICENSING_STATEMENT,
   SERVICE_AREA,
-  YEARS_IN_BUSINESS,
+  FOUNDED_YEAR,
 } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
     "Altair Climate Control — a local HVAC company serving Roy, Layton, Clearfield, Bountiful, and Ogden, Utah. Clear communication and quality workmanship.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    url: "/about",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -33,6 +30,7 @@ export default function AboutPage() {
         title={`About ${COMPANY_NAME}`}
         description="A small, local heating and cooling company focused on clear communication, careful work, and treating your home with respect."
       />
+      <Breadcrumbs trail={[{ name: "About", path: "/about" }]} />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -44,9 +42,10 @@ export default function AboutPage() {
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-slate-600">
               <p>
                 {COMPANY_NAME} serves homeowners in {SERVICE_AREA} and the
-                surrounding communities. We have been in business for about{" "}
-                {YEARS_IN_BUSINESS} year — not decades — and we are upfront about
-                that. We are building our reputation through how we communicate,
+                surrounding communities. We are a new company, founded in{" "}
+                {FOUNDED_YEAR}, and we are upfront about that. The owner brings
+                years of hands-on HVAC experience, including service as an Air
+                Force HVAC technician. We are building our reputation through how we communicate,
                 the quality of our workmanship, and the experience you have from
                 the first call to the final walkthrough.
               </p>
@@ -78,11 +77,11 @@ export default function AboutPage() {
               </div>
               <div>
                 <dt className="text-sm font-semibold text-slate-900">
-                  Time in business
+                  Founded
                 </dt>
                 <dd className="mt-1 text-slate-600">
-                  About {YEARS_IN_BUSINESS} year. We are a newer company focused
-                  on earning trust through consistent, honest service.
+                  {FOUNDED_YEAR}. A new, veteran-owned company focused on earning
+                  trust through consistent, honest service.
                 </dd>
               </div>
             </dl>

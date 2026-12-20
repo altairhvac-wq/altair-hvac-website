@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactCTA from "@/components/ContactCTA";
 import CtaTextLink from "@/components/CtaTextLink";
 import FAQSection from "@/components/FAQSection";
@@ -11,18 +12,14 @@ import {
   financingUses,
 } from "@/lib/content/financing";
 import { FINANCING_STATEMENT, PHONE, PHONE_HREF, SERVICE_AREA } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "HVAC Financing",
   description:
     `Altair Climate Control is evaluating financing options for future customers in ${SERVICE_AREA}. Learn more and request a free estimate.`,
-  alternates: {
-    canonical: "/financing",
-  },
-  openGraph: {
-    url: "/financing",
-  },
-};
+  path: "/financing",
+});
 
 export default function FinancingPage() {
   return (
@@ -34,6 +31,7 @@ export default function FinancingPage() {
         primaryCta={{ label: `Call ${PHONE}`, href: PHONE_HREF }}
         secondaryCta={{ label: "Request your estimate", href: "/contact" }}
       />
+      <Breadcrumbs trail={[{ name: "Financing", path: "/financing" }]} />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

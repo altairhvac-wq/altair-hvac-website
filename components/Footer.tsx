@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { davisCountyCities } from "@/lib/content/cities";
 import {
   BUSINESS_HOURS,
   COMPANY_NAME,
@@ -7,10 +8,9 @@ import {
   LICENSING_STATEMENT,
   PHONE,
   PHONE_HREF,
-  PRIMARY_CITIES,
   SERVICE_AREA,
 } from "@/lib/constants";
-import { footerNavLinks } from "@/lib/navigation";
+import { footerNavLinks, serviceNavLinks } from "@/lib/navigation";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -18,7 +18,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-stone-800 bg-stone-950 text-stone-400 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
           <div className="sm:col-span-2 lg:col-span-1">
             <p className="font-display text-xl font-semibold text-stone-100">
               {COMPANY_NAME}
@@ -34,12 +34,49 @@ export default function Footer() {
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-300">
+              Services
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {serviceNavLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm transition-colors hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5">
+              <Link
+                href="/guides"
+                className="text-sm font-medium text-stone-300 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                Homeowner guides →
+              </Link>
+            </p>
+          </div>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-300">
               Service Area
             </p>
             <p className="mt-4 text-sm leading-relaxed">{SERVICE_AREA}</p>
             <ul className="mt-3 space-y-1.5 text-sm text-stone-500">
-              {PRIMARY_CITIES.map((city) => (
-                <li key={city}>{city}, Utah</li>
+              {davisCountyCities.map((city) => (
+                <li key={city.name}>
+                  {city.href ? (
+                    <Link
+                      href={city.href}
+                      className="transition-colors hover:text-white"
+                    >
+                      {city.name}, Utah
+                    </Link>
+                  ) : (
+                    <>{city.name}, Utah</>
+                  )}
+                </li>
               ))}
             </ul>
             <p className="mt-5">
