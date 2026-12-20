@@ -85,9 +85,11 @@ export default function Header() {
           variant="primary"
           size="sm"
           fullWidthMobile={false}
-          className="hidden sm:inline-flex"
+          className="whitespace-nowrap"
         >
-          Call {PHONE}
+          {/* Phones: just "Call" so the button never wraps; the number shows from tablet up. */}
+          <span className="sm:hidden">Call</span>
+          <span className="hidden sm:inline">Call {PHONE}</span>
         </Button>
 
         <button
