@@ -13,7 +13,7 @@ export const EMAIL = "altairhvac@gmail.com";
  * lead). Empty = not connected yet, and the form falls back to an email draft.
  */
 export const ALTAIR_ORIGIN = "https://www.altair-op.com";
-export const ALTAIR_FORM_KEY = "";
+export const ALTAIR_FORM_KEY = "wf_YSNP39Nd6HlU1dJv90a577gG";
 
 /** The Google Business Profile (Maps listing) for Altair Climate Control. */
 export const GOOGLE_PROFILE_URL = "https://maps.google.com/?cid=4258199809633814900";
