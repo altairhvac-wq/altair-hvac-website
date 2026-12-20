@@ -1,4 +1,5 @@
-export const SITE_URL = "https://altairhvac.com";
+/** The address the site answers at: the bare domain redirects here, so canonicals and the sitemap must use it. */
+export const SITE_URL = "https://www.altairhvac.com";
 
 export const COMPANY_NAME = "Altair Climate Control";
 export const PHONE = "(385) 251-4990";
@@ -19,7 +20,8 @@ export const PRIMARY_CITIES = [
 export const SERVICE_AREA =
   "Roy, Layton, Clearfield, Bountiful, and Ogden, Utah";
 
-export const YEARS_IN_BUSINESS = 1;
+/** A new company: say so plainly rather than counting years before the first job. */
+export const FOUNDED_YEAR = 2026;
 
 export const BUSINESS_HOURS = {
   days: "Monday – Saturday",

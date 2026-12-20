@@ -11,7 +11,7 @@ import {
   COMPANY_NAME,
   LICENSING_STATEMENT,
   SERVICE_AREA,
-  YEARS_IN_BUSINESS,
+  FOUNDED_YEAR,
 } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
 
@@ -42,9 +42,10 @@ export default function AboutPage() {
             <div className="mt-8 space-y-6 text-lg leading-relaxed text-slate-600">
               <p>
                 {COMPANY_NAME} serves homeowners in {SERVICE_AREA} and the
-                surrounding communities. We have been in business for about{" "}
-                {YEARS_IN_BUSINESS} year — not decades — and we are upfront about
-                that. We are building our reputation through how we communicate,
+                surrounding communities. We are a new company, founded in{" "}
+                {FOUNDED_YEAR}, and we are upfront about that. The owner brings
+                years of hands-on HVAC experience, including service as an Air
+                Force HVAC technician. We are building our reputation through how we communicate,
                 the quality of our workmanship, and the experience you have from
                 the first call to the final walkthrough.
               </p>
@@ -76,11 +77,11 @@ export default function AboutPage() {
               </div>
               <div>
                 <dt className="text-sm font-semibold text-slate-900">
-                  Time in business
+                  Founded
                 </dt>
                 <dd className="mt-1 text-slate-600">
-                  About {YEARS_IN_BUSINESS} year. We are a newer company focused
-                  on earning trust through consistent, honest service.
+                  {FOUNDED_YEAR}. A new, veteran-owned company focused on earning
+                  trust through consistent, honest service.
                 </dd>
               </div>
             </dl>
