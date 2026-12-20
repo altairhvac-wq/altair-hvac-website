@@ -5,12 +5,13 @@ export type HeroSize = "home" | "page";
 
 const sizeClasses: Record<HeroSize, string> = {
   home: "min-h-[28rem] sm:min-h-[32rem] lg:min-h-[36rem]",
-  page: "min-h-[18rem] sm:min-h-[22rem] lg:min-h-[26rem]",
+  // Inner pages: a short banner so the page itself is the first thing you see.
+  page: "",
 };
 
 const paddingClasses: Record<HeroSize, string> = {
   home: "py-16 sm:py-24 lg:py-28",
-  page: "py-14 sm:py-20 lg:py-24",
+  page: "py-6 sm:py-8",
 };
 
 type PremiumHeroShellProps = {
