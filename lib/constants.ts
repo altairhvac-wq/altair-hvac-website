@@ -2,8 +2,8 @@
 export const SITE_URL = "https://www.altairhvac.com";
 
 export const COMPANY_NAME = "Altair Climate Control";
-export const PHONE = "(385) 251-4990";
-export const PHONE_HREF = "tel:+3852514990";
+export const PHONE = "(801) 820-0323";
+export const PHONE_HREF = "tel:+18018200323";
 export const EMAIL = "altairhvac@gmail.com";
 
 /**
