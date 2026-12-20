@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactCTA from "@/components/ContactCTA";
 import CtaTextLink from "@/components/CtaTextLink";
 import FeatureGrid from "@/components/FeatureGrid";
@@ -12,18 +13,14 @@ import {
   SERVICE_AREA,
   YEARS_IN_BUSINESS,
 } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
   description:
     "Altair Climate Control — a local HVAC company serving Roy, Layton, Clearfield, Bountiful, and Ogden, Utah. Clear communication and quality workmanship.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    url: "/about",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -33,6 +30,7 @@ export default function AboutPage() {
         title={`About ${COMPANY_NAME}`}
         description="A small, local heating and cooling company focused on clear communication, careful work, and treating your home with respect."
       />
+      <Breadcrumbs trail={[{ name: "About", path: "/about" }]} />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

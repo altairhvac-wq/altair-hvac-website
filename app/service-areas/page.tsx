@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import CityCardsGrid from "@/components/CityCardsGrid";
 import CtaTextLink from "@/components/CtaTextLink";
 import ContactCTA from "@/components/ContactCTA";
@@ -6,18 +7,14 @@ import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
 import { davisCountyCities } from "@/lib/content/cities";
 import { COMPANY_NAME, SERVICE_AREA } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Service Areas",
   description:
-    "HVAC service in Roy, Layton, Clearfield, Bountiful, Ogden, Utah, and surrounding communities. Repairs, installations, and maintenance.",
-  alternates: {
-    canonical: "/service-areas",
-  },
-  openGraph: {
-    url: "/service-areas",
-  },
-};
+    "HVAC service in Roy, Layton, Clearfield, Kaysville, Syracuse, Bountiful, Ogden, Utah, and surrounding communities. Repairs, installations, and maintenance.",
+  path: "/service-areas",
+});
 
 export default function ServiceAreasPage() {
   return (
@@ -29,6 +26,7 @@ export default function ServiceAreasPage() {
         primaryCta={{ label: "Contact Us", href: "/contact" }}
         secondaryCta={{ label: "View Services", href: "/services" }}
       />
+      <Breadcrumbs trail={[{ name: "Service Areas", path: "/service-areas" }]} />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

@@ -7,6 +7,8 @@ import { PHONE, PHONE_HREF } from "@/lib/constants";
 export type NavLink = {
   href: string;
   label: string;
+  /** Sub-pages shown under this link (desktop menu, indented on mobile). */
+  children?: NavLink[];
 };
 
 type MobileNavProps = {
@@ -21,7 +23,7 @@ export default function MobileNav({ links, isOpen, onClose }: MobileNavProps) {
   return (
     <nav
       id="mobile-menu"
-      className="border-t border-slate-200 bg-white px-4 py-4 md:hidden"
+      className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 xl:hidden"
       aria-label="Mobile navigation"
     >
       <ul className="flex flex-col gap-3">
@@ -34,6 +36,21 @@ export default function MobileNav({ links, isOpen, onClose }: MobileNavProps) {
             >
               {link.label}
             </Link>
+            {link.children ? (
+              <ul className="mt-1 grid gap-x-4 border-l border-stone-200 pl-4 sm:grid-cols-2">
+                {link.children.map((child) => (
+                  <li key={child.href}>
+                    <Link
+                      href={child.href}
+                      className="block py-1.5 text-sm text-stone-600 hover:text-stone-900"
+                      onClick={onClose}
+                    >
+                      {child.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </li>
         ))}
         <li className="mt-2">

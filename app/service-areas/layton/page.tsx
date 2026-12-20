@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactCTA from "@/components/ContactCTA";
 import CtaTextLink from "@/components/CtaTextLink";
 import PageHero from "@/components/PageHero";
 import SectionHeader from "@/components/SectionHeader";
+import TownLinks from "@/components/TownLinks";
+import { guidePath } from "@/lib/content/guides";
 import { services } from "@/lib/content/services";
 import {
   BUSINESS_HOURS,
@@ -11,16 +14,16 @@ import {
   PHONE,
   PHONE_HREF,
 } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/service-areas/layton";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Furnace & AC Service in Layton, UT",
   description:
     "Furnace repair, AC repair, tune-ups and new equipment for homes in Layton, Utah and nearby Kaysville, Syracuse, Clearfield and Clinton. Veteran-owned. Call or text.",
-  alternates: { canonical: PATH },
-  openGraph: { url: PATH },
-};
+  path: PATH,
+});
 
 const NEARBY = ["Kaysville", "Syracuse", "Clearfield", "Clinton", "Farmington", "Roy"];
 
@@ -33,6 +36,12 @@ export default function LaytonPage() {
         description={`${COMPANY_NAME} is a veteran-owned heating and air conditioning company based near Layton. We repair, maintain and replace furnaces, central air conditioners and heat pumps for Layton homeowners.`}
         primaryCta={{ label: "Request an Estimate", href: "/contact" }}
         secondaryCta={{ label: `Call ${PHONE}`, href: PHONE_HREF }}
+      />
+      <Breadcrumbs
+        trail={[
+          { name: "Service Areas", path: "/service-areas" },
+          { name: "Layton", path: PATH },
+        ]}
       />
 
       <section className="bg-white py-16 sm:py-20">
@@ -47,6 +56,11 @@ export default function LaytonPage() {
               <article key={service.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
                 <h3 className="text-lg font-semibold text-slate-900">{service.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{service.description}</p>
+                {service.href ? (
+                  <CtaTextLink href={service.href} className="mt-3 inline-block text-sm">
+                    Learn more about {service.title.toLowerCase().replace("ac ", "AC ")} →
+                  </CtaTextLink>
+                ) : null}
               </article>
             ))}
           </div>
@@ -74,6 +88,22 @@ export default function LaytonPage() {
               found and what it will cost before any work starts, and test the
               system before we leave.
             </p>
+            <p>
+              Before you call, our homeowner guides cover what you can safely
+              check when a{" "}
+              <CtaTextLink href={guidePath("furnace-blowing-cold-air")}>
+                furnace blows cold air
+              </CtaTextLink>{" "}
+              or an{" "}
+              <CtaTextLink href={guidePath("ac-running-not-cooling")}>
+                AC runs but does not cool
+              </CtaTextLink>
+              , and what a{" "}
+              <CtaTextLink href={guidePath("hvac-tune-up-checklist")}>
+                tune-up should include
+              </CtaTextLink>
+              .
+            </p>
           </div>
         </div>
       </section>
@@ -83,8 +113,8 @@ export default function LaytonPage() {
           <SectionHeader eyebrow="Around Layton" title="Nearby Towns We Serve" />
           <div className="mt-8 space-y-6 leading-relaxed text-slate-600">
             <p>
-              Besides Layton, we work in {NEARBY.join(", ")} and the rest of Davis
-              County, plus Bountiful and Ogden. Not sure we cover your street?{" "}
+              Besides Layton, we work in <TownLinks towns={NEARBY} /> and the rest
+              of Davis County, plus Bountiful and Ogden. Not sure we cover your street?{" "}
               <CtaTextLink href="/contact">Send us your address</CtaTextLink> and we
               will let you know.
             </p>
